@@ -1,0 +1,32 @@
+.dashboard-page { padding-top: 62px; }
+.dashboard-welcome { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 226px; padding: 25px 38px; overflow: hidden; background: #e9efe5; }
+.dashboard-welcome h1 { margin: 11px 0 10px; font-size: 46px; }
+.dashboard-welcome p { font-size: 12px; }
+.dashboard-sparkle { position: absolute; right: 8%; color: #93aa8c; font-size: 130px; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 23px 0 57px; }
+.stat-card { display: grid; gap: 8px; min-height: 138px; padding: 20px; background: #fffefa; border: 1px solid var(--line); }
+.stat-card > span { color: #77847a; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+.stat-card > strong { color: var(--green); font-family: var(--serif); font-size: 34px; font-weight: 500; }
+.stat-card > small { color: #89938b; font-size: 10px; }
+.stat-card-green { background: #edf3e9; }
+.stat-card-peach { background: #f4ece4; }
+.dashboard-section .section-heading { margin-bottom: 20px; }
+.learning-list { border-top: 1px solid var(--line); }
+.learning-row { display: flex; align-items: center; gap: 17px; padding: 17px 11px; border-bottom: 1px solid var(--line); transition: background .15s ease; }
+.learning-row:hover { background: #fbfcf8; }
+.learning-row-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; background: #e9efe5; color: var(--green); font-size: 20px; }
+.learning-row-main { display: grid; flex: 1; gap: 6px; }
+.learning-row-main strong { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+.learning-row-main small { color: #78847b; font-size: 10px; }
+.learning-row-main .progress-track { max-width: 340px; margin-top: 3px; }
+.learning-row-arrow { color: var(--green); font-size: 18px; }
+@media (max-width: 620px) {
+  .dashboard-page { padding-top: 42px; }
+  .dashboard-welcome { min-height: 190px; padding: 22px; }
+  .dashboard-welcome h1 { font-size: 39px; }
+  .dashboard-sparkle { right: 4%; font-size: 85px; opacity: .55; }
+  .stat-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 43px; }
+  .stat-card { min-height: 112px; }
+  .learning-row { gap: 12px; }
+  .learning-row-main strong { font-size: 14px; }
+}
