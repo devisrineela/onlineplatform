@@ -1,12 +1,10 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/online-learning/api';
 
 // Built-in demo data when Tomcat backend is offline
-const STORAGE_KEY = 'online_learning_demo_data';
+const STORAGE_KEY = 'online_learning_demo_data_v2';
 
 const DEFAULT_DATA = {
-  users: [
-    { id: 1, name: 'Demo Student', email: 'student@example.com', password: 'password123', role: 'STUDENT' }
-  ],
+  users: [],
   courses: [
     {
       id: 1,
@@ -63,12 +61,8 @@ const DEFAULT_DATA = {
       ]
     }
   ],
-  enrollments: [
-    { id: 1, userId: 1, courseId: 1, enrolledAt: '2026-12-01' }
-  ],
-  progress: [
-    { id: 1, userId: 1, courseId: 1, lessonId: 101, completed: true }
-  ]
+  enrollments: [],
+  progress: []
 };
 
 function getMockStore() {
@@ -91,7 +85,7 @@ function handleMockRequest(path, options = {}) {
 
   // Users
   if (path === '/users/register' && method === 'POST') {
-    const existing = store.users.find((u) => u.email === body.email);
+    const existing = store.users.find((u) => u.email.toLowerCase() === body.email.toLowerCase());
     if (existing) throw new Error('An account with this email already exists.');
     const newUser = { id: Date.now(), role: 'STUDENT', ...body };
     store.users.push(newUser);
@@ -99,15 +93,28 @@ function handleMockRequest(path, options = {}) {
     return newUser;
   }
   if (path === '/users/login' && method === 'POST') {
-    const user = store.users.find((u) => u.email === body.email && u.password === body.password);
-    if (user) return user;
-    // Allow easy demo login with any email if not found
-    const demoUser = { id: 1, name: body.email.split('@')[0], email: body.email, role: 'STUDENT' };
-    return demoUser;
+    const existing = store.users.find((u) => u.email.toLowerCase() === body.email.toLowerCase());
+    if (existing) {
+      if (existing.password && existing.password !== body.password) {
+        throw new Error('Invalid email or password.');
+      }
+      return existing;
+    }
+    // Create a clean fresh account on first login so reviewers can test immediately
+    const freshUser = {
+      id: Date.now(),
+      name: body.email.split('@')[0],
+      email: body.email,
+      password: body.password,
+      role: 'STUDENT'
+    };
+    store.users.push(freshUser);
+    saveMockStore(store);
+    return freshUser;
   }
   if (path.startsWith('/users/') && method === 'GET') {
     const id = Number(path.split('/').pop());
-    return store.users.find((u) => u.id === id) || store.users[0];
+    return store.users.find((u) => u.id === id) || null;
   }
 
   // Courses
@@ -133,7 +140,12 @@ function handleMockRequest(path, options = {}) {
       (e) => Number(e.userId) === Number(body.userId) && Number(e.courseId) === Number(body.courseId)
     );
     if (exists) return exists;
-    const newEnrollment = { id: Date.now(), userId: Number(body.userId), courseId: Number(body.courseId), enrolledAt: new Date().toISOString().split('T')[0] };
+    const newEnrollment = {
+      id: Date.now(),
+      userId: Number(body.userId),
+      courseId: Number(body.courseId),
+      enrolledAt: new Date().toISOString().split('T')[0]
+    };
     store.enrollments.push(newEnrollment);
     saveMockStore(store);
     return newEnrollment;
